@@ -116,12 +116,12 @@ export const ResumeHeistModal: React.FC = () => {
             {/* Primary Action Buttons */}
             <div className="flex items-center gap-2">
               <a
-                href="/Abhay_Gupta_Resume.pdf"
+                href="./Abhay_Gupta_Resume.pdf"
                 download="Abhay_Gupta_Resume.pdf"
                 className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-md active:scale-95 transition"
               >
                 <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                <span className="truncate">Download PDF (72.9 KB)</span>
+                <span className="truncate">Download PDF (27.5 KB)</span>
               </a>
 
               <button
@@ -139,7 +139,7 @@ export const ResumeHeistModal: React.FC = () => {
               </button>
 
               <a
-                href="/Abhay_Gupta_Resume.pdf"
+                href="./Abhay_Gupta_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`p-2 sm:p-2.5 rounded-xl border text-xs font-semibold active:scale-95 transition ${
@@ -437,7 +437,7 @@ export const ResumeHeistModal: React.FC = () => {
               </button>
 
               <a
-                href="/Abhay_Gupta_Resume.pdf"
+                href="./Abhay_Gupta_Resume.pdf"
                 download="Abhay_Gupta_Resume.pdf"
                 className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider shadow-md transition active:scale-95 text-center"
               >
