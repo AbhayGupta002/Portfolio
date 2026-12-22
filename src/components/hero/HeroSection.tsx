@@ -24,6 +24,7 @@ import { usePortfolioData } from '../../context/PortfolioDataContext';
 import { GithubIcon, LinkedinIcon } from '../common/BrandIcons';
 import { findProfessionByLabel } from '../../data/professionTaxonomy';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
+import { ScrollReveal, ScrollTextReveal } from '../common/ScrollReveal';
 
 export const HeroSection: React.FC = () => {
   const {
@@ -93,8 +94,9 @@ export const HeroSection: React.FC = () => {
           {/* Left Span (7 cols on laptop): Identity, Headline & Horizontal Quick-Stats */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.12 }}
+            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-blue-900/40 bg-white/80 dark:bg-[#0B1528]/80 backdrop-blur-xl p-4 sm:p-7 lg:p-10 shadow-sm dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all hover:border-blue-400/60 dark:hover:border-cyan-500/40"
           >
             <div>
@@ -105,22 +107,29 @@ export const HeroSection: React.FC = () => {
                   isAdminMode ? 'cursor-pointer hover:bg-blue-50/50 dark:hover:bg-blue-950/30 p-1 -ml-1 rounded-xl' : ''
                 }`}
               >
-                {profile.headline && profile.headline !== 'Building end-to-end applications with Java & React.'
-                  ? profile.headline
-                  : 'Backend Developer | Full Stack Developer | Gen AI'}
+                <ScrollTextReveal
+                  text={
+                    profile.headline && profile.headline !== 'Building end-to-end applications with Java & React.'
+                      ? profile.headline
+                      : 'Backend Developer | Full Stack Developer | Gen AI'
+                  }
+                  charDelay={0.038}
+                />
                 {isAdminMode && <Edit3 className="inline w-4 h-4 text-blue-500 ml-2" />}
               </h1>
 
               {/* Bio Copy (Font Type 1: Clean Sans Regular) */}
-              <p
-                onClick={() => isAdminMode && openAdminModal('profile')}
-                className={`mt-3.5 sm:mt-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 font-normal transition-colors ${
-                  isAdminMode ? 'cursor-pointer hover:bg-blue-50/50 dark:hover:bg-blue-950/30 p-2 -ml-2 rounded-xl' : ''
-                }`}
-              >
-                {profile.bio}
-                {isAdminMode && <Edit3 className="inline w-3.5 h-3.5 text-blue-500 ml-1" />}
-              </p>
+              <ScrollReveal delay={0.28} yOffset={18} duration={0.9}>
+                <p
+                  onClick={() => isAdminMode && openAdminModal('profile')}
+                  className={`mt-3.5 sm:mt-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 font-normal transition-colors ${
+                    isAdminMode ? 'cursor-pointer hover:bg-blue-50/50 dark:hover:bg-blue-950/30 p-2 -ml-2 rounded-xl' : ''
+                  }`}
+                >
+                  {profile.bio}
+                  {isAdminMode && <Edit3 className="inline w-3.5 h-3.5 text-blue-500 ml-1" />}
+                </p>
+              </ScrollReveal>
 
               {/* Horizontal Scrollable Skill Spans (Adaptive on Mobile & Desktop) */}
               <div className="mt-5 sm:mt-6">
@@ -212,8 +221,9 @@ export const HeroSection: React.FC = () => {
           {/* Right Span (5 cols on laptop): Glass Snapshot Card with 2x2 Bento Grid instead of long vertical list */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.12 }}
+            transition={{ duration: 0.95, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-blue-900/50 bg-white/85 dark:bg-[#0B1528]/90 backdrop-blur-xl p-4 sm:p-6 lg:p-7 shadow-sm dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all hover:border-blue-400/60 dark:hover:border-cyan-500/40"
           >
             <div>

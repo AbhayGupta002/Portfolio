@@ -27,6 +27,7 @@ export const FloatingQuickDock: React.FC = () => {
         { id: 'experience', name: 'Experience' },
         { id: 'projects', name: 'Projects' },
         { id: 'education', name: 'Education' },
+        { id: 'certifications', name: 'Certifications' },
         { id: 'contact', name: 'Contact' },
       ];
 

@@ -9,6 +9,7 @@ import { FullStackBlueprint } from './components/architecture/FullStackBlueprint
 import { ExperienceSection } from './components/experience/ExperienceSection';
 import { ProjectsSection } from './components/projects/ProjectsSection';
 import { EducationSection } from './components/education/EducationSection';
+import { CertificationsSection } from './components/certifications/CertificationsSection';
 import { Footer } from './components/footer/Footer';
 import { AdminModal } from './components/admin/AdminModal';
 import { AdminAuthModal } from './components/admin/AdminAuthModal';
@@ -51,6 +52,7 @@ const PortfolioContent: React.FC = () => {
         {layoutConfig.order
           .filter((sectionId) => layoutConfig.visibility[sectionId] !== false)
           .map((sectionId) => sectionMap[sectionId])}
+        <CertificationsSection />
       </main>
 
       <Footer />

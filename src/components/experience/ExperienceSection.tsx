@@ -12,6 +12,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { usePortfolioData } from '../../context/PortfolioDataContext';
+import { ScrollReveal, ScrollTextReveal } from '../common/ScrollReveal';
 
 export const ExperienceSection: React.FC = () => {
   const { experiences, isAdminMode, openAdminModal, setEditingExperienceId, deleteExperience } = usePortfolioData();
@@ -47,12 +48,14 @@ export const ExperienceSection: React.FC = () => {
     <section id="experience" className="section-wash scroll-mt-20 px-3.5 py-10 sm:px-6 sm:py-18 transition-colors">
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-6 sm:mb-10 flex flex-col justify-between gap-3.5 sm:flex-row sm:items-end">
+        <ScrollReveal className="mb-6 sm:mb-10 flex flex-col justify-between gap-3.5 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <span className="section-kicker font-mono">
               <BriefcaseBusiness className="h-4 w-4" /> Career Chapters
             </span>
-            <h2 className="section-title">Learning by building with teams.</h2>
+            <h2 className="section-title">
+              <ScrollTextReveal text="Learning by building with teams." />
+            </h2>
             <p className="section-copy">
               Flip through my engineering roles and internship chapters across backend and full-stack product teams.
             </p>
@@ -96,7 +99,7 @@ export const ExperienceSection: React.FC = () => {
               </button>
             )}
           </div>
-        </div>
+        </ScrollReveal>
 
         {experiences.length === 0 ? (
           <div className="py-12 text-center rounded-3xl border border-dashed border-slate-300 dark:border-blue-900/50 bg-white/60 dark:bg-[#0B1528]/60 backdrop-blur-xl p-8">
@@ -119,7 +122,7 @@ export const ExperienceSection: React.FC = () => {
           </div>
         ) : (
           /* Single Adaptive Container: Book Spread on Laptop & Horizontal Book Slide on Mobile */
-          <div className="rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-blue-900/50 bg-white/85 dark:bg-[#0B1528]/90 backdrop-blur-xl shadow-sm dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] overflow-hidden transition-colors">
+          <ScrollReveal delay={0.08} className="rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-blue-900/50 bg-white/85 dark:bg-[#0B1528]/90 backdrop-blur-xl shadow-sm dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] overflow-hidden transition-colors">
             {/* Top Chapter Selector Tabs (Horizontal Scrollable Spans on Mobile & Laptop) */}
             <div className="flex items-center justify-between gap-2 px-3.5 sm:px-6 py-2.5 sm:py-3.5 border-b border-slate-200/80 dark:border-blue-900/40 bg-slate-50/80 dark:bg-[#081120]/80 overflow-x-auto no-scrollbar">
               <div className="flex items-center gap-2">
@@ -335,7 +338,7 @@ export const ExperienceSection: React.FC = () => {
                 </article>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         )}
       </div>
     </section>

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Mail, MapPin, Phone, Edit3, ArrowUp, Send } from 'lucide-react';
 import { usePortfolioData } from '../../context/PortfolioDataContext';
 import { GithubIcon, LinkedinIcon } from '../common/BrandIcons';
+import { ScrollTextReveal } from '../common/ScrollReveal';
 
 export const Footer: React.FC = () => {
   const { profile, isAdminMode, openAdminModal } = usePortfolioData();
@@ -14,10 +15,10 @@ export const Footer: React.FC = () => {
   return (
     <footer id="contact" className="scroll-mt-20 px-3.5 pb-10 pt-8 sm:px-6 sm:pt-14 transition-colors">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: false, amount: 0.12 }}
+        transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto max-w-6xl overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-blue-900/50 bg-white/85 dark:bg-[#0B1528]/90 backdrop-blur-xl px-4 py-6 sm:px-10 sm:py-12 text-slate-900 dark:text-white shadow-sm dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-colors hover:border-blue-400/60 dark:hover:border-cyan-500/40"
       >
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-center">
@@ -39,7 +40,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Let’s build something meaningful.
+              <ScrollTextReveal text="Let’s build something meaningful." />
             </h2>
             <p className="mt-2 sm:mt-2.5 max-w-xl text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {profile.summary}

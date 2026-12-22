@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Award, GraduationCap, MapPin, Edit3, BookMarked } from 'lucide-react';
 import { usePortfolioData } from '../../context/PortfolioDataContext';
+import { ScrollReveal, ScrollTextReveal } from '../common/ScrollReveal';
 
 export const EducationSection: React.FC = () => {
   const { education, certifications, isAdminMode, openAdminModal } = usePortfolioData();
@@ -11,12 +12,14 @@ export const EducationSection: React.FC = () => {
     <section id="education" className="section-wash scroll-mt-20 px-3.5 py-10 sm:px-6 sm:py-18 transition-colors">
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-6 sm:mb-10 flex flex-col justify-between gap-3.5 sm:flex-row sm:items-end">
+        <ScrollReveal className="mb-6 sm:mb-10 flex flex-col justify-between gap-3.5 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <span className="section-kicker font-mono">
               <GraduationCap className="h-4 w-4" /> Credentials & Academics
             </span>
-            <h2 className="section-title">A strong foundation, still growing.</h2>
+            <h2 className="section-title">
+              <ScrollTextReveal text="A strong foundation, still growing." />
+            </h2>
             <p className="section-copy">
               Academic degrees, engineering workshops, and hackathons arranged in a unified credential book.
             </p>
@@ -59,14 +62,14 @@ export const EducationSection: React.FC = () => {
               </button>
             )}
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Single Unified Glass Credential Book */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: false, amount: 0.12 }}
+          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
           className="rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-blue-900/50 bg-white/85 dark:bg-[#0B1528]/90 backdrop-blur-xl shadow-sm dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] overflow-hidden transition-all hover:border-blue-400/60 dark:hover:border-cyan-500/40"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80 dark:divide-blue-900/40">

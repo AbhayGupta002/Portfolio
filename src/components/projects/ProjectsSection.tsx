@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { usePortfolioData } from '../../context/PortfolioDataContext';
 import { GithubIcon } from '../common/BrandIcons';
+import { ScrollReveal, ScrollTextReveal } from '../common/ScrollReveal';
 
 export const ProjectsSection: React.FC = () => {
   const { projects, isAdminMode, openAdminModal, setEditingProjectId, deleteProject, profile } = usePortfolioData();
@@ -37,12 +38,14 @@ export const ProjectsSection: React.FC = () => {
     <section id="projects" className="scroll-mt-20 px-3.5 py-10 sm:px-6 sm:py-18 transition-colors">
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-6 sm:mb-10 flex flex-col justify-between gap-3.5 sm:flex-row sm:items-end">
+        <ScrollReveal className="mb-6 sm:mb-10 flex flex-col justify-between gap-3.5 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <span className="section-kicker font-mono">
               <FolderKanban className="h-4 w-4" /> Selected Work
             </span>
-            <h2 className="section-title">Projects made to solve real problems.</h2>
+            <h2 className="section-title">
+              <ScrollTextReveal text="Projects made to solve real problems." />
+            </h2>
             <p className="section-copy">
               Full-stack applications built with clean backend architecture and responsive user interfaces.
             </p>
@@ -96,7 +99,7 @@ export const ProjectsSection: React.FC = () => {
               GitHub <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
-        </div>
+        </ScrollReveal>
 
         {projects.length === 0 ? (
           <div className="py-12 text-center rounded-3xl border border-dashed border-slate-300 dark:border-blue-900/50 bg-white/60 dark:bg-[#0B1528]/60 backdrop-blur-xl p-8">
@@ -145,10 +148,10 @@ export const ProjectsSection: React.FC = () => {
                 return (
                   <motion.article
                     key={project.id}
-                    initial={{ opacity: 0, y: 28 }}
+                    initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-30px' }}
-                    transition={{ duration: 0.45, delay: index * 0.08 }}
+                    viewport={{ once: false, amount: 0.1 }}
+                    transition={{ duration: 0.9, delay: index * 0.14, ease: [0.22, 1, 0.36, 1] }}
                     whileHover={{ y: -4 }}
                     className={`snap-center shrink-0 w-[88vw] sm:w-[75vw] md:w-auto ${spanClass} group flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-blue-900/40 bg-white/85 dark:bg-[#0B1528]/85 backdrop-blur-xl p-4 sm:p-6 lg:p-7 transition-all duration-300 hover:border-blue-500/80 dark:hover:border-cyan-400/80 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:shadow-[0_20px_45px_rgba(6,182,212,0.15)] ${
                       isAdminMode ? 'ring-1 ring-blue-500/20' : ''

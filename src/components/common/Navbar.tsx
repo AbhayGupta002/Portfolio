@@ -13,6 +13,7 @@ const navLinks = [
   { label: 'Experience', href: '#experience', id: 'experience' },
   { label: 'Projects', href: '#projects', id: 'projects' },
   { label: 'Education', href: '#education', id: 'education' },
+  { label: 'Certs', href: '#certifications', id: 'certifications' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
@@ -141,7 +142,7 @@ export const Navbar: React.FC = () => {
               <a
                 key={link.href}
                 href={link.href}
-                className={`relative rounded-xl px-3.5 py-1.5 text-xs font-mono font-medium transition-colors ${
+                className={`relative rounded-xl px-2.5 lg:px-3.5 py-1.5 text-xs font-mono font-medium whitespace-nowrap transition-colors ${
                   isActive
                     ? isDark
                       ? 'text-cyan-300 font-bold'

@@ -18,6 +18,7 @@ import {
   Compass,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { ScrollReveal, ScrollTextReveal } from '../common/ScrollReveal';
 
 // Custom high-fidelity React Atom icon matching the blueprint
 const ReactAtomIcon: React.FC<{ className?: string }> = ({ className = 'w-9 h-9' }) => (
@@ -620,22 +621,22 @@ export const FullStackBlueprint: React.FC = () => {
         {/* ========================================================================= */}
         {/* 3. HERO HEADLINE & PHILOSOPHY HANDWRITTEN CALLOUT                         */}
         {/* ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 sm:gap-8 items-start mb-10 sm:mb-16">
+        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 sm:gap-8 items-start mb-10 sm:mb-16">
           {/* Left Column: Bold Typography & Manifesto */}
           <div className="max-w-3xl">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight sm:leading-[1.08] mb-2 sm:mb-3">
               <span className={isDark ? 'text-[#4E75FF] drop-shadow-[0_0_18px_rgba(78,117,255,0.4)]' : 'text-[#2563EB]'}>
-                Java
+                <ScrollTextReveal text="Java" charDelay={0.06} />
               </span>{' '}
               <span className={isDark ? 'text-white' : 'text-[#0F172A]'}>
-                Full Stack Development
+                <ScrollTextReveal text="Full Stack Development" charDelay={0.04} />
               </span>
             </h1>
 
             <p className={`text-lg sm:text-xl font-semibold tracking-wide mb-3 sm:mb-4 ${
               isDark ? 'text-[#94A3B8]' : 'text-[#334155]'
             }`}>
-              Building End-to-End Applications
+              <ScrollTextReveal text="Building End-to-End Applications" charDelay={0.035} />
             </p>
 
             {/* Glowing Accent Underline Bar */}
@@ -684,12 +685,12 @@ export const FullStackBlueprint: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* ========================================================================= */}
         {/* 4. THE HORIZONTAL ARCHITECTURE PIPELINE (5 Neon Glass Cards)              */}
         {/* ========================================================================= */}
-        <div className="mb-10 sm:mb-16">
+        <ScrollReveal className="mb-10 sm:mb-16">
           <div className="flex items-center justify-between mb-4 sm:mb-5">
             <div className="flex items-center gap-2 sm:gap-2.5">
               <Layers className={`w-4 h-4 sm:w-5 sm:h-5 ${isDark ? 'text-cyan-400' : 'text-blue-600'}`} />
@@ -827,19 +828,19 @@ export const FullStackBlueprint: React.FC = () => {
               </div>
             </div>
           )}
-        </div>
+        </ScrollReveal>
 
         {/* ========================================================================= */}
         {/* 5. UNIFIED ADAPTIVE DISCIPLINE CONTAINER (Horizontal Slide -> 3x2 Grid)   */}
         {/* ========================================================================= */}
-        <div className="mb-10 sm:mb-16">
+        <ScrollReveal className="mb-10 sm:mb-16">
           <div className="flex items-center justify-between mb-4 sm:mb-6">
             <div className="flex items-center gap-2 sm:gap-2.5">
               <Code2 className={`w-4 h-4 sm:w-5 sm:h-5 ${isDark ? 'text-cyan-400' : 'text-blue-600'}`} />
               <h2 className={`text-base sm:text-xl font-bold tracking-tight ${
                 isDark ? 'text-white' : 'text-[#0F172A]'
               }`}>
-                Engineering Sub-Disciplines
+                <ScrollTextReveal text="Engineering Sub-Disciplines" />
               </h2>
             </div>
             <span className="md:hidden text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400">
@@ -919,12 +920,12 @@ export const FullStackBlueprint: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* ========================================================================= */}
         {/* 6. THE JOURNEY / FLOW BREADCRUMBS & FOOTER CALLOUTS                       */}
         {/* ========================================================================= */}
-        <div className="space-y-6 sm:space-y-10">
+        <ScrollReveal className="space-y-6 sm:space-y-10">
           {/* Subtle Horizontal Breadcrumb Flow with "Business Logic" highlighted */}
           <div className={`relative py-3 sm:py-4 px-3 sm:px-6 rounded-2xl border transition-colors ${
             isDark
@@ -1026,7 +1027,7 @@ export const FullStackBlueprint: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
